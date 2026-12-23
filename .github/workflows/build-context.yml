@@ -1,0 +1,76 @@
+name: Build Full Context for AI
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Combine all Markdown files
+        run: |
+          mkdir -p public
+          OUTPUT="public/all-context.txt"
+          echo "# ZIZAI 全倉庫完整認知上下文" > $OUTPUT
+          echo "更新時間 (UTC): $(date -u)" >> $OUTPUT
+          echo "==========================================" >> $OUTPUT
+          
+          find . -type f -name "*.md" -not -path '*/.*' | sort | while read -r file; do
+            clean_path="${file#./}"
+            echo "" >> $OUTPUT
+            echo "==========================================" >> $OUTPUT
+            echo "【檔案路徑】：$clean_path" >> $OUTPUT
+            echo "==========================================" >> $OUTPUT
+            cat "$file" >> $OUTPUT
+            echo "" >> $OUTPUT
+          done
+
+      - name: Generate safe index.html
+        run: |
+          python3 - <<'PY'
+          import html
+          with open("public/all-context.txt", "r", encoding="utf-8") as f:
+              escaped = html.escape(f.read(), quote=False)
+          page = (
+              '<!DOCTYPE html>\n'
+              '<html lang="zh-Hant">\n'
+              '<head>\n'
+              '<meta charset="utf-8">\n'
+              '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+              '<title>ZIZAI 全倉庫完整認知上下文</title>\n'
+              '</head>\n'
+              '<body>\n'
+              '<pre style="white-space: pre-wrap; word-wrap: break-word;">'
+              + escaped +
+              '</pre>\n'
+              '</body>\n'
+              '</html>\n'
+          )
+          with open("public/index.html", "w", encoding="utf-8") as f:
+              f.write(page)
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'public'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
