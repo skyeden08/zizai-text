@@ -2,6 +2,75 @@
 
 以下依 Notion「系統認知流水帳」中與 UI 模組建置、測試、修正、階段成果及分支處理直接相關的原始過程紀錄搬入。事後補錄及來源限制依原文保留。
 
+## 2026-11-11｜事件處理 V1 完成（Grok 定位／對位）
+
+狀態：已完成。
+
+- 定位／對位：Grok
+- 執行：Gemini
+- 驗證：DeepSeek（通過）
+- 寫入：Grok 將完整交付物整理後寫入 GitHub <code>UI/通用框架項目/事件處理/</code>（zizai-events.js、[SPEC.md](http://SPEC.md)、test-events.html、[README.md](http://README.md)），並讀回確認。
+- 系統認知現況已更新建置狀況與進度。
+
+本條記錄過程，正式狀態以現況與歷程為準。
+
+---
+
+## 2026-11-11｜上方區 V1 完成（Grok 定位／對位）
+
+狀態：已完成。
+
+- 定位／對位：Grok
+- 執行：Gemini
+- 驗證：DeepSeek（通過）
+- 寫入：Grok 整理後寫入 GitHub <code>UI/版面項目/上方區/</code>（zizai-header-bar.js、[SPEC.md](http://SPEC.md)、test-header-bar.html、[README.md](http://README.md)），並讀回確認。
+- 系統認知現況已更新。
+
+本條記錄過程，正式狀態以現況與歷程為準。
+
+---
+
+## 2026-11-11｜左側區 V1 完成（Grok 定位／對位）
+
+狀態：已完成。
+
+- 定位／對位：Grok
+- 執行：Gemini
+- 驗證：DeepSeek（通過，含狀態一致性修復）
+- 寫入：Grok 整理後寫入 GitHub <code>UI/版面項目/左側區/</code>，並讀回確認。
+- 系統認知現況已更新。
+
+本條記錄過程，正式狀態以現況與歷程為準。
+
+---
+
+## 2026-11-11 定位：中間區 V1 排除後重做（Claude）
+
+狀態：進行中，未經驗收，不作為依據。
+
+- <b>決定</b>：使用者決定，先前 DeepSeek 產出的中間區第一版排除後重做；該版未寫入 GitHub。本次分工：Claude 定位對位、DeepSeek 執行、Gemini 驗證；驗證無誤後由 Claude 更新 Notion 並寫入 GitHub。使用者表示這次角色與先前流程（Gemini 執行、DeepSeek 驗證）相反，是為了測試各 AI 的能力。
+- <b>對位依據</b>：Claude 從 GitHub 讀取事件處理（API 與預設值）、共用外觀（變數實際值）、上方區與左側區（慣例）。GitHub 目前 UI/版面項目/中間區 只有佔位 README。
+- <b>先前版本被排除的原因</b>：外部對元件設 display: block 會蓋過 :host 的 flex，使版面失效，十項測試都不檢查版面；IME 防護未涵蓋 Safari 的 compositionend 早於 Enter 的順序；CSS fallback 值與共用外觀實際值不符；未沿用既有單元的 ES6 class 與降級慣例。
+- <b>新指令的重點</b>：:host 不依賴 flex、內層容器排版；IME 加 keyCode 229；fallback 取實際值；測試擴為 12 項，新增 Safari 順序與版面捲動；事件結構與既有單元一致。
+- <b>V1 判斷</b>：主題下拉用原生 select，不重用 zizai-dropdown（該單元以 ES module 載入，與其他版面單元的載入方式不同）；Next 為靜態按鈕。這兩項是 Claude 的判斷，使用者可改。
+- <b>指令檔</b>：[center-panel-v1-handoff.md](http://center-panel-v1-handoff.md)（第一部分給 DeepSeek，第二部分給 Gemini），由使用者持有。
+- <b>下一步</b>：DeepSeek 交付後交 Gemini 驗證；無誤後寫入 GitHub 與 Notion（現況、歷程）。
+
+---
+
+## 2026-11-11 交接：中間區 V1 重做進度與驗證角色變動（Claude，額度將滿）
+
+狀態：進行中，未經驗收，不作為依據。僅供接手 AI 知道做到哪；接手者須向使用者確認後再接續。
+
+- <b>流程位置</b>：定位完成、對位完成（已讀 GitHub 的事件處理、共用外觀、上方區、左側區）；執行已完成第一部分；驗證尚未完成；寫入 GitHub 與 Notion 尚未進行。
+- <b>執行結果</b>：DeepSeek 已交付四份檔案（zizai-center-panel.js、[SPEC.md](http://SPEC.md)、test-center-panel.html、[README.md](http://README.md)）、逐項自查、12 項測試說明（含子案例共 17 個檢查）、未實測清單與假設清單，全部標「未實測」。檔案內容目前只存在於使用者手上的對話記錄，未寫入 GitHub 或 Notion。GitHub 的 UI/版面項目/中間區 目前仍只有佔位 README。DeepSeek 假設第 12 項「對元件設 display」只在該項特意設定，使用者指令曾說測試頁不對元件設 display，Claude 已回覆其解讀正確。
+- <b>驗證結果</b>：Gemini 第一次回覆只有稱讚，沒有 L1、L2、L3 分層，也沒有逐項發現，且提到不該給它看的自查表；Claude 要求重新回報，使用者之後判斷 Gemini 無法擔任驗證角色，不再使用。這是一次對各 AI 能力的觀察，屬流水帳性質，尚未形成共同認知。
+- <b>待使用者決定</b>：驗證改由誰擔任。選項一：換另一個 AI（如 ChatGPT 或 Grok），沿用同一份驗證指令（驗證指令原文已包含在給 DeepSeek 的單一指令中，須由使用者持有的 DeepSeek 第二部分取得，或請 Claude 重新整理）。選項二：由 Claude 驗證，做 L1、L2 靜態檢查，並可在 Claude 的環境以 jsdom 執行測試頁第 1 到 11 項的邏輯；第 12 項版面與捲動 jsdom 不計算排版，只能標「未實測」。
+- <b>驗證通過後才做</b>：寫入 GitHub（UI/版面項目/中間區 四個檔案，使用者偏好設定中有金鑰，Claude 環境可連 GitHub API，已實際讀取成功）；更新 Notion：流水帳、歷程、現況（依 AI運作原則與邊界 2026-11-11 更新做法，順序為流水帳、歷程、現況，並填來源對應）。
+- <b>流程注意</b>：使用者要求交接指令為單一份，Claude 對下游 AI 的要求隨執行 AI 的交付一起轉下去，使用者每步只需整段複製貼上；各角色只做自己的步驟，不跳步、不自行加步驟。
+
+---
+
 ## 2026-11-12｜UI 現況檢查結果與分工討論（Claude）
 
 狀態：待定。未經使用者確認，不作為依據。
