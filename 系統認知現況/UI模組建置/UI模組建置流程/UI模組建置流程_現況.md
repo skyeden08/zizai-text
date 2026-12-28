@@ -245,8 +245,8 @@
 
 ## 十一、文件關係
 
-- 架構與實作範圍：<mention url="https://app.notion.com/p/421b1eafe4058140b854d812d4102d75">UI模組架構規劃書</mention>
-- 所屬資料夾：<mention url="https://app.notion.com/p/421b1eafe405813a85e2f9baed7cb809">UI模組建置</mention>
+- 架構與實作範圍：[UI模組架構規劃書](../UI模組架構規劃書/UI模組架構規劃書_現況.md)
+- 所屬資料夾：[UI模組建置](../UI模組建置_現況.md)
 - 本文件：UI 模組建置流程；作為建置作業流程依據。
 - 認知現況只保留必要原則及本文件位置，不重複收錄整份操作細節。
 
