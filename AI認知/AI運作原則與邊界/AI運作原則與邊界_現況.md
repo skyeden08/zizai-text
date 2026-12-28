@@ -18,10 +18,10 @@
 
 **來源對應**
 
-- Notion 原頁：[AI運作原則與邊界](https://app.notion.com/p/40cb1eafe4058143bf42fdbae5c1398e)
-- 共同認知：[整體AI認知現況](https://app.notion.com/p/410b1eafe40581deb9dfc9e8dbddac5f)
-- 歷程：[AI認知歷程](https://app.notion.com/p/410b1eafe4058135ab98c49af75b8973)
-- 流水帳：[AI認知流水帳](https://app.notion.com/p/410b1eafe4058161b4e9d8294512fd4b)
+- Notion 原頁：[AI運作原則與邊界](AI運作原則與邊界_現況.md)
+- 共同認知：[整體AI認知現況](../整體AI認知/整體AI認知_現況.md)
+- 歷程：[AI認知歷程](../AI認知歷程/AI認知歷程_現況.md)
+- 流水帳：[AI認知流水帳](../AI認知流水帳/AI認知流水帳_現況.md)
 - 系統依據：《00_系統說明書》第 3.2、3.2.1、4.2.4 節
 
 最後對應更新：依 Notion 原頁最後編輯時間 2026-12-02。
